@@ -2,12 +2,12 @@ from flask import Flask, render_template, request, redirect
 from config import Config
 
 from database import db
-from database.todo import Todo   # now this will NOT cause a circular import
+from database.todo import Todo   
 
 app = Flask(__name__)
 app.config.from_object(Config)
 
-# Initialize the db with the app
+
 db.init_app(app)
 
 

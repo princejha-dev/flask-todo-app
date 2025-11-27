@@ -45,8 +45,8 @@ The app allows users to:
 
 ### 1. Clone this repository
 ```bash
-git clone <your-repo-link>
-cd your-project-folder
+git clone https://github.com/princejha-dev/flask-todo-app.git
+cd flask-todo-app
 ```
 
 ### 2. Create a virtual environment
