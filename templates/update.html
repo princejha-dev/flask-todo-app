@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Update Todo{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Update Todo</h2>
+
+<form action="/update/{{ todo.id }}" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Edit Task</label>
+        <input type="text" name="title" class="form-control" value="{{ todo.title }}" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a href="/" class="btn btn-secondary">Cancel</a>
+</form>
+
+{% endblock %}

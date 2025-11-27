@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Todo List{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4 text-center">Todo List</h1>
+
+<!-- Add Todo Form -->
+<form action="/add" method="POST" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="title" class="form-control" placeholder="Add a new task..." required>
+        <button class="btn btn-primary" type="submit">Add</button>
+    </div>
+</form>
+
+<!-- Todo List -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Task</th>
+            <th>Status</th>
+            <th class="text-end">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for todo in todos %}
+        <tr>
+            <td>
+                {% if todo.completed %}
+                    <span class="text-decoration-line-through text-muted">{{ todo.title }}</span>
+                {% else %}
+                    {{ todo.title }}
+                {% endif %}
+            </td>
+
+            <td>
+                {% if todo.completed %}
+                    <span class="badge bg-success">Completed</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                {% endif %}
+            </td>
+
+            <td class="text-end">
+                <!-- Toggle complete -->
+                <a href="/toggle/{{ todo.id }}" class="btn btn-sm btn-secondary">Toggle</a>
+
+                <!-- Update text -->
+                <a href="/update/{{ todo.id }}" class="btn btn-sm btn-info">Edit</a>
+
+                <!-- Delete -->
+                <a href="/delete/{{ todo.id }}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
